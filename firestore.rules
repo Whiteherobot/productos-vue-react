@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// Las apps no tienen inicio de sesión: cualquiera puede leer y escribir en
+// products, pero solo documentos con la forma de un producto.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /products/{id} {
+      allow read, delete: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['nombre', 'precio', 'stock'])
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() >= 2
+        && request.resource.data.precio is number && request.resource.data.precio > 0
+        && request.resource.data.stock is int && request.resource.data.stock >= 0;
+    }
+  }
+}
