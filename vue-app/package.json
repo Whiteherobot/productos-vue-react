@@ -9,7 +9,7 @@
     "preview": "vite preview --port 5173"
   },
   "dependencies": {
-    "firebase": "^13.0.0",
+    "compartido": "*",
     "vue": "^3.5.13"
   },
   "devDependencies": {
