@@ -98,6 +98,8 @@ input {
   border: 1px solid var(--borde);
   border-radius: 6px;
   background: var(--superficie);
+  color: var(--texto);
+  font-size: 0.95rem;
 }
 
 .resumen {
