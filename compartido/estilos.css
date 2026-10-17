@@ -1,0 +1,271 @@
+/* Estilos comunes de las dos apps: tienen que verse iguales. */
+:root {
+  --fondo: #f4f5f7;
+  --superficie: #ffffff;
+  --borde: #d9dce1;
+  --texto: #1f2933;
+  --texto-suave: #5f6b7a;
+  --acento: #1976d2;
+  --bajo: #b26a00;
+  --agotado: #c62828;
+  --ok: #2e7d32;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.marco {
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #e3ebf6;
+  color: var(--acento);
+}
+
+.origen {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--texto-suave);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.principal {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+}
+
+button.peligro {
+  color: var(--agotado);
+}
+
+input {
+  width: 100%;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--superficie);
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.dato {
+  padding: 10px 12px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.dato strong {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.dato span {
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+}
+
+.formulario {
+  padding: 16px;
+  margin-bottom: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.formulario h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: start;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.botones {
+  display: flex;
+  gap: 6px;
+  padding-top: 21px;
+}
+
+.error {
+  color: var(--agotado);
+  font-size: 0.8rem;
+}
+
+.mensaje {
+  margin: 10px 0 0;
+  color: var(--ok);
+  font-size: 0.9rem;
+}
+
+.buscar {
+  margin-bottom: 10px;
+}
+
+.tabla {
+  overflow-x: auto;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--borde);
+  white-space: nowrap;
+}
+
+th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stock button {
+  width: 28px;
+  padding: 2px 0;
+}
+
+.stock .cantidad {
+  min-width: 2ch;
+  text-align: center;
+}
+
+.aviso {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.aviso.bajo {
+  color: var(--bajo);
+}
+
+.aviso.agotado {
+  color: var(--agotado);
+}
+
+.acciones {
+  text-align: right;
+}
+
+.acciones button + button {
+  margin-left: 6px;
+}
+
+.vacio {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .resumen {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .campos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .campos .campo:first-child,
+  .botones {
+    grid-column: 1 / -1;
+  }
+
+  .botones {
+    padding-top: 0;
+  }
+}

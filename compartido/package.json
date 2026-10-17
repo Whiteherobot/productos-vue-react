@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     "./productos": "./productos.js",
-    "./datos": "./datos.js"
+    "./datos": "./datos.js",
+    "./estilos.css": "./estilos.css"
   },
   "scripts": {
     "test": "vitest run"
