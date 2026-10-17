@@ -1,0 +1,13 @@
+{
+  "name": "productos-react-vue",
+  "private": true,
+  "workspaces": [
+    "vue-app",
+    "react-app"
+  ],
+  "scripts": {
+    "dev:vue": "npm run dev -w vue-app",
+    "dev:react": "npm run dev -w react-app",
+    "build": "npm run build --workspaces"
+  }
+}
