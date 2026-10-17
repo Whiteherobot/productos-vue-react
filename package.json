@@ -1,5 +1,5 @@
 {
-  "name": "productos-react-vue",
+  "name": "productos-vue-react",
   "private": true,
   "workspaces": [
     "compartido",
