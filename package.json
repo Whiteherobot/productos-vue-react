@@ -2,12 +2,14 @@
   "name": "productos-react-vue",
   "private": true,
   "workspaces": [
+    "compartido",
     "vue-app",
     "react-app"
   ],
   "scripts": {
     "dev:vue": "npm run dev -w vue-app",
     "dev:react": "npm run dev -w react-app",
-    "build": "npm run build --workspaces"
+    "test": "npm test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
   }
 }
