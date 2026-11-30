@@ -62,3 +62,7 @@ agregaron el control de stock, las pruebas y CI. El repo se llamaba
 - [@Davesoo](https://github.com/Davesoo)
 
 Licencia MIT.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
